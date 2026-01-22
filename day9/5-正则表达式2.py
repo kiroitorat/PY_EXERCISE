@@ -19,7 +19,7 @@ def use_greedy():
 
 def use_r():
     """
-    r的作用, 原生字串
+    r的作用, 原生字串, 可以无脑加r!!!
     :return:
     """
     mm = "c:\\a\\b\\c"

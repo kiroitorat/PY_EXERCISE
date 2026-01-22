@@ -6,22 +6,24 @@ import re
 
 def simple():
     """
-    初识
+    初识, match从头匹配, search从任意位置匹配
     :return:
     """
-    result = re.match("wangdao", "wangdao.cn")
+    result = re.match("wangdao", "wangdao123123812.cn")
     if result:
         print(result.group())
+        print(re.search("wangdao", "123124124wangdao.cn").group())
 
 
 def single():
     """
-    匹配单个字符
+    匹配单个字符用"."
     :return:
     """
     ret = re.match(".", "M")
     print(ret.group())
 
+    # 匹配t与o
     ret = re.match("t.o", "too")
     print(ret.group())
 
@@ -295,7 +297,7 @@ def use_split():
 if __name__ == '__main__':
     # simple()
     # single()
-    # more_alp()
+    more_alp()
     # start_end()
     # split_group()
     # other_func()
@@ -303,4 +305,4 @@ if __name__ == '__main__':
     # use_generator()
     # use_findall()
     # use_sub()
-    use_split()
+    # use_split()

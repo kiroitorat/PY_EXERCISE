@@ -23,6 +23,7 @@ def use_copy():
     """
     c = [1, 2, 3]
     d = copy.copy(c)
+    # d = copy(c) #  这样id是一样的
     d[0] = 10
     print(id(c))
     print(id(d))
@@ -32,13 +33,13 @@ def use_copy():
 
 def use_copy2():
     """
-    copy是浅copy，只做第一层copy
+    copy是浅copy，只做第一层copy, 只拷贝了第一层, 而内容物是共用的, 可变的
     :return:
     """
     a = [1, 2]
     b = [3, 4]
     c = [a, b]
-    d = copy.copy(c)
+    d = copy.copy(c)  # d与c共用第一层，内容物a和b是共用的
     print(id(c))
     print(id(d))
     a[0] = 10
@@ -51,13 +52,13 @@ def use_copy2():
 
 def use_deepcopy():
     """
-    递归去copy，不管有多少层，都会新做一个空间，把数据拿进来
+    递归去copy，把所有东西的复制了一份, 所以内容独立互不影响
     :return:
     """
     a = [1, 2]
     b = [3, 4]
     c = [a, b]
-    d = copy.deepcopy(c)
+    d = copy.deepcopy(c)  # d与c互不影响
     print(id(c))
     print(id(d))
     a[0] = 10
@@ -86,9 +87,12 @@ def use_copy_own_obj():
     new_hero.equipment.append('药水')
     print(old_hero.blood)
     print(old_hero.equipment)
+    print(new_hero.blood)
+    print(new_hero.equipment)
 
 
 if __name__ == '__main__':
+    # use_list_copy()
     # use_copy()
     # use_copy2()
     # use_deepcopy()
